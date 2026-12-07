@@ -55,7 +55,7 @@ CLI rules:
 - **`--dry-run`** on anything that deletes or overwrites.
 - **Good `--help`** on every command, with one example.
 
-`--diag` records, for each stage: row count, null count, invalid geometry count, CRS, bounds, and time taken. It observes. It never changes data.
+`--diag` records, for each stage: row count, null count, invalid geometry count, CRS, bounds, time taken and peak memory. It observes. It never changes data. /ramp reads these numbers to find where real data goes wrong.
 
 Output shape:
 

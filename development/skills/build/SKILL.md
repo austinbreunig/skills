@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build every scoped part of a finished map without stopping: proof, bones, harden, each proven by the tracer, with a decision log. Ends in one PR for the user to review. Use for /build, after /map is done and /tracer exists.
+description: Build every scoped part of a finished map without stopping: proof, bones, harden, each proven by the tracer, then a ramp on real data, with a decision log. Ends in one PR for the user to review. Use for /build, after /map is done and /tracer exists.
 ---
 
 # Build
@@ -68,19 +68,23 @@ Only when the scope card doesn't name the approach and there's more than one pla
 
 None passes, or they differ in *what* (output, contract, a decision) → don't pick. Queue it.
 
-## 3. Finish line
+## 3. Ramp
+
+Once every ticket is hardened and `fixtures` exits 0, run /ramp in a fresh subagent with the same pointers. Its breaks go through /harden's fix loop. Its report goes in the PR.
+
+## 4. Finish line
 
 The run ends when one of these is true:
 
-- every component ticket is hardened and `fixtures` exits 0
-- every ticket left is blocked by something in `doors.md`
+- every component ticket is hardened, `fixtures` exits 0, and the ramp reached the top level
+- everything left is blocked by something in `doors.md`
 
 Never end on time or "good enough".
 
-## 4. Review and PR
+## 5. Review and PR
 
 1. If the repo has an over-engineering review skill (e.g. mindful), run it on the branch. Log what it cut.
-2. Open one PR. Its description has: one line on what was built, the finish line reached, the `doors.md` items, and the log as a table.
+2. Open one PR. Its description has: one line on what was built, the finish line reached, the ramp report, the `doors.md` items, and the log as a table.
 3. If `human` is installed, run `human pr` and link its page in the description.
 
 Don't merge. That's the user's call.
