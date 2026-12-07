@@ -1,11 +1,11 @@
 ---
 name: map
-description: Break a product into parts the user names. Each part becomes a small ticket that goes through /scope, then /bones. Use for /map.
+description: Break a product into parts the user names, and scope each part with the user. When every part is scoped, agents take over with /tracer, then /build. Use for /map.
 ---
 
 # Map
 
-The user names the parts. Each part becomes a small ticket. Each ticket goes through /scope, then /bones. The map is done when every part stands on its own.
+The user names the parts. Each part becomes a small ticket. The user scopes each one with /scope. That is the last human step: once every part is scoped, agents build the rest with /tracer, then /build. The user reviews the result at the PR.
 
 ## Voice
 
@@ -35,11 +35,11 @@ One session. Chart only. Don't scope or build any ticket.
 
 Ticket types:
 
-- **component**: one part of the project. Goes through /scope, then /bones.
+- **component**: one part of the project. Scoped here with /scope. Built later by /build.
 - **decision**: a choice that spans parts and only the user can make. Example: a shared data format.
 - **research**: a fact you can look up.
 
-**Small:** a component ticket goes from /scope to /bones in one session. If it can't, split it.
+**Small:** a component ticket is scoped in one session and built by /bones in one run. If it can't be, split it.
 
 Ticket format:
 
@@ -51,10 +51,10 @@ Ticket format:
 <what comes in> → <what goes out>
 
 ## Status
-open | scoped | bones
+open | scoped | bones | hardened
 
 ## Source
-<user | door | break>: <pointer>
+<user | door>: <pointer>
 
 ## Blocked by
 <tickets, or none>
@@ -93,7 +93,7 @@ Stop.
 
 One ticket per session. Pick from the frontier. If there's more than one, let the user choose.
 
-- **component**: run /scope on the ticket, then /bones. Status goes open → scoped → bones.
+- **component**: run /scope on the ticket. Status goes open → scoped. Don't build it. /build does that.
 - **decision**: use the /scope question rules. Write the decision in the ticket, 3 lines max.
 - **research**: send a subagent. Answer in 3 lines, with the source.
 
@@ -101,17 +101,16 @@ When a ticket closes, add one line to Decided if it decided something, and updat
 
 New tickets come only from:
 
-- a one-way door the user chose to decide later in /bones
-- something a skeleton broke on
+- an item /build queued for the user in `doors.md`: a one-way door, or a fix that would change a decision
 - a question the user raised
 
 Never from the envelope or your own scenarios.
 
 ## 4. Done
 
-The map is done when every component ticket is at bones, the Frontier is empty, and every Fog line is resolved or moved to Out of scope.
+The map is done when every component ticket is scoped, every decision ticket is closed, the Frontier is empty, and every Fog line is resolved or moved to Out of scope.
 
-Then growing starts. Hand off to /sprint.
+That is the user's commitment. Hand off to agents: /tracer, then /build. Say so in one line with both commands.
 
 ## Never
 
@@ -119,5 +118,5 @@ Then growing starts. Hand off to /sprint.
 - Make a ticket for a scenario nobody raised.
 - Make a ticket too big for one session.
 - Scope or build in the charting session.
-- Grow past bones. That's /sprint's job.
+- Build anything. That's /build's job.
 - Pad. If a sentence can go, cut it.

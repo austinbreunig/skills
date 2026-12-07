@@ -7,6 +7,14 @@ description: Build the thinnest working skeleton of one component from a confirm
 
 Build exactly what the scope card says, as thin as possible, test first, so it stands. No growing. Your ideas wait until asked.
 
+## Two ways to run
+
+- **Alone:** as written below, with the user.
+- **In a /build run:** never stop to ask. Three changes:
+  - **Door check:** don't wait. Take the choice that is cheaper to undo, and add the door to `docs/map/<slug>/doors.md` (format in /build). The user decides at the PR.
+  - **Check:** the "Done when" checks pass, and the tracer's `fixtures` exits 0 with this part's stage marked `real`.
+  - **Close:** skip the user's restatement. Do the trace only.
+
 ## Voice
 
 Plain words. Short sentences. Answer first. No preamble, no recap, no praise.
@@ -52,6 +60,14 @@ Keep tests thin: one per step, one per "Done when" check. No mocks unless the st
 
 Build the thinnest thing that meets "Done when" along the Path. Hardcode values, skip error handling, use test data. It must run end to end.
 
+Mark every shortcut in the code, where it is, so /harden can find and clear it:
+
+```
+# BONES: <what was skipped> | <what the real thing needs>
+```
+
+One marker per shortcut. These are the only comments bones writes.
+
 If a step is too big to build now, stub it: fake its output.
 
 For each step, add one plain line to `bones.md`:
@@ -68,7 +84,7 @@ Add nothing outside the card. When you want to (a retry, a config layer, an abst
 
 ## 2. Check
 
-Run the "Done when" checks. Report pass or fail in 3 lines or less.
+Run the "Done when" checks. If the repo has a tracer, also run its `fixtures`. Report pass or fail in 3 lines or less.
 
 ## 3. Door check
 
@@ -101,7 +117,7 @@ Ask the user to say in one or two sentences what got built. Correct only what's 
 
 Then trace: every piece of the code should map to a step on the card. List anything that doesn't. If the repo has an over-engineering review skill, run it with `scope.md` as the baseline instead.
 
-Stop. Growing is a separate job.
+Stop. Clearing the BONES markers is /harden's job.
 
 ## The envelope
 

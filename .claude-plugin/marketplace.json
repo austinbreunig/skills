@@ -22,7 +22,7 @@
     {
       "name": "development",
       "source": "./development",
-      "description": "Map the parts, scope each one, build the bones."
+      "description": "Map and scope the parts with you, then agents build, prove and harden them."
     }
   ]
 }
