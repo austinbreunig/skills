@@ -1,6 +1,6 @@
 ---
 name: tracer
-description: Build the tracer for a mapped pipeline: one command agents run to drive the whole pipeline end to end on real sample data and get a JSON pass or fail. Wraps the project's own CLI if it has one. Use for /tracer, after /map and before any algorithm work.
+description: "Build the tracer for a mapped pipeline: one command agents run to drive the whole pipeline end to end on real sample data and get a JSON pass or fail. Wraps the project's own CLI if it has one. Use for /tracer, after /map and before any algorithm work."
 ---
 
 # Tracer

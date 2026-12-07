@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build every scoped part of a finished map without stopping: proof, bones, harden, each proven by the tracer, then a ramp on real data, with a decision log. Ends in one PR for the user to review. Use for /build, after /map is done and /tracer exists.
+description: "Build every scoped part of a finished map without stopping: proof, bones, harden, each proven by the tracer, then a ramp on real data, with a decision log. Ends in one PR for the user to review. Use for /build, after /map is done and /tracer exists."
 ---
 
 # Build

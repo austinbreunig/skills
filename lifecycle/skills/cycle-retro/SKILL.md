@@ -1,6 +1,6 @@
 ---
 name: cycle-retro
-description: Retrospective on a whole development cycle across sessions: find where the workflow wasted interaction, defaults were wrong, or decisions reversed, and propose concrete skill and steering edits.
+description: "Retrospective on a whole development cycle across sessions: find where the workflow wasted interaction, defaults were wrong, or decisions reversed, and propose concrete skill and steering edits."
 ---
 
 # Cycle Retro

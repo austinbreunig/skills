@@ -1,6 +1,6 @@
 ---
 name: seam-lock
-description: After to-tickets and before implement-spec: commit contracts, stubs and golden fixtures, amend the tickets to point at them, and run an adversarial review of the split.
+description: "After to-tickets and before implement-spec: commit contracts, stubs and golden fixtures, amend the tickets to point at them, and run an adversarial review of the split."
 ---
 
 # Seam Lock
